@@ -1,4 +1,28 @@
+
 services:
-  postgres:
+  mysql:
+    image: mysql:latest
+    container_name: authlab-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_dev_password
+      MYSQL_USER: authlab
+      MYSQL_PASSWORD: 12345678
+      MYSQL_DATABASE: authlab
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
 
   redis:
+    image: redis:latest
+    container_name: authlab-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  mysql_data:
+  redis_data:
