@@ -8,4 +8,3 @@ CREATE TABLE users (
   PRIMARY KEY (id),
   CONSTRAINT uq_users_email UNIQUE (email)
 ) DEFAULT CHARACTER SET utf8mb4;
-
