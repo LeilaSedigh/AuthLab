@@ -1,6 +1,6 @@
 import { Navigate } from "react-router-dom";
 import PanelLayout from "../../pages/panel/panelLayout";
-import Dashdoard from "../../pages/panel/dashboard";
+import Dashboard from "../../pages/panel/dashboard";
 import Profile from "../../pages/panel/profile";
 import Settings from "../../pages/panel/setting";
 
@@ -12,7 +12,7 @@ export const panelRouter = [
             { index: true, element: <Navigate to='/dashdoard' replace={true} /> },
             {
                 path: 'dashboard',
-                element: <Dashdoard />,
+                element: <Dashboard />,
             },
             {
                 path: 'profile',
