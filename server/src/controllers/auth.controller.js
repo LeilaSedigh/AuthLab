@@ -56,13 +56,31 @@ export const login = async (req, res) => {
                 message: 'Invalid email or password',
             })
         }
-        return res.status(200).json({
-            message: 'Login successful',
-            user: {
-                id: user.id,
-                fullName: user.full_name,
-                email: user.email,
-            },
+        req.session.regenerate((err) => {
+            if (err) {
+                return res.status(500).json({
+                    message: 'Session creation failed',
+                });
+            }
+
+            req.session.userId = user.id;
+
+            req.session.save((err) => {
+                if (err) {
+                    return res.status(500).json({
+                        message: 'Session save failed',
+                    });
+                }
+
+                return res.status(200).json({
+                    message: 'Login successful',
+                    user: {
+                        id: user.id,
+                        fullName: user.full_name,
+                        email: user.email,
+                    },
+                });
+            });
         });
 
     } catch (error) {
@@ -72,7 +90,58 @@ export const login = async (req, res) => {
             message: 'Internal server error',
         });
     }
-
-
-
 }
+
+export const getMe = async (req, res) => {
+    try {
+        const userId = req.session.userId;
+
+        if (!userId) {
+            return res.status(401).json({
+                message: 'Not authenticated',
+            });
+        }
+
+        const [rows] = await pool.execute(
+            `SELECT id, full_name, email FROM users WHERE id = ?`,
+            [userId]
+        );
+
+        if (rows.length === 0) {
+            return res.status(404).json({
+                message: 'User not found',
+            });
+        }
+
+        const user = rows[0];
+
+        return res.status(200).json({
+            user: {
+                id: user.id,
+                fullName: user.full_name,
+                email: user.email,
+            },
+        });
+    } catch (error) {
+        console.error('Get user error:', error);
+
+        return res.status(500).json({
+            message: 'Internal server error',
+        });
+    }
+};
+export const logout = (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            return res.status(500).json({
+                message: 'Logout failed',
+            });
+        }
+
+        res.clearCookie('connect.sid');
+
+        return res.status(200).json({
+            message: 'Logout successful',
+        });
+    });
+};

@@ -1,8 +1,23 @@
 import express from 'express';
+import session from 'express-session';
 import authRoutes from './routes/auth.routes.js';
+import { redisStore } from './config/redis.js';
+
 const app = express();
 
 app.use(express.json());
+
+app.use(session({
+    store: redisStore,
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: false,
+        maxAge: 1000 * 60 * 60 * 24
+    }
+}));
 app.use('/api/auth', authRoutes);
 
 
