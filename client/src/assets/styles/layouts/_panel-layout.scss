@@ -1,4 +1,3 @@
-
 .panel-layout {
     --panel-background: #030b0c;
     --panel-sidebar: #081310;
@@ -166,6 +165,28 @@
             span {
                 color: var(--panel-muted);
                 font-size: 0.7rem;
+            }
+        }
+
+        &__logout {
+            padding: 0.55rem 1rem;
+            border: 1px solid rgb(239 68 68 / 30%);
+            border-radius: 0.6rem;
+            background: rgb(239 68 68 / 8%);
+            color: #ef6464;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: rgb(239 68 68 / 15%);
+                border-color: #ef6464;
+            }
+
+            &:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
             }
         }
     }

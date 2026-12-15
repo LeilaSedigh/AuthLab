@@ -2,7 +2,7 @@ import Router from './router/index'
 import { useEffect } from 'react';
 import { checkHealth } from './services/auth.service';
 const App: React.FC = () => {
-  
+
   useEffect(() => {
     const testConnection = async () => {
       try {

@@ -1,8 +1,10 @@
 
 import { Outlet, NavLink } from "react-router-dom";
 import type { FC } from "react";
+import { useLogout } from "../../../hook/useLogout";
 
 const PanelLayout: FC = () => {
+        const { mutate } = useLogout();
     return (
         <div className="panel-layout">
 
@@ -79,8 +81,15 @@ const PanelLayout: FC = () => {
                             <strong>Admin User</strong>
                             <span>Administrator</span>
                         </div>
-                    </div>
 
+                        <button
+                            type="button"
+                            className="panel-header__logout"
+                             onClick={() => mutate()}
+                        >
+                            Logout
+                        </button>
+                    </div>
                 </header>
 
                 <main className="panel-main">

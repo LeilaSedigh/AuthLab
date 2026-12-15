@@ -1,9 +1,12 @@
 
 import { Form, Input, Button, Checkbox } from "antd";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, } from "react-router-dom";
+import { useLogin } from "../../../hook/useLogin";
 import "./index.scss";
 
 const Login = () => {
+    const { mutate } = useLogin();
+    const navigate = useNavigate();
     return (
         <div className="login">
 
@@ -19,6 +22,15 @@ const Login = () => {
             <Form
                 layout="vertical"
                 className="login__form"
+                onFinish={(values) => {
+                    const { email, password } = values;
+
+                    mutate({ email, password }, {
+                        onSuccess: () => {
+                            navigate('/dashboard');
+                        }
+                    });
+                }}
             >
 
                 <Form.Item

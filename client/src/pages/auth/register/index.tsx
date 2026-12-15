@@ -1,9 +1,12 @@
 
-import { Form, Input, Button } from "antd";
-import { Link } from "react-router-dom";
+import { Form, Input, Button, message } from "antd";
+import { Link, useNavigate } from "react-router-dom";
+import { useRegister } from "../../../hook/useRegister";
 import './index.scss'
 
 const Register = () => {
+    const { mutate } = useRegister();
+    const navigate = useNavigate();
     return (
         <div className="register">
 
@@ -17,6 +20,19 @@ const Register = () => {
             <Form
                 layout="vertical"
                 className="register__form"
+                onFinish={(values) => {
+                    const { confirmPassword, ...payload } = values;
+
+                    mutate(payload, {
+                        onSuccess: () => {
+                            message.success('Registration successful!');
+                            navigate('/login');
+                        },
+                        onError: () => {
+                            message.error('Registration failed!');
+                        },
+                    });
+                }}
             >
 
                 <Form.Item

@@ -4,7 +4,10 @@ import "@fontsource-variable/vazirmatn";
 import "./assets/styles/main.scss";
 
 import App from "./App";
+import ReactQueryProvider from "./providers/ReactQueryProvider";
 
 createRoot(document.getElementById("root")!).render(
+  <ReactQueryProvider>
     <App />
+  </ReactQueryProvider>
 );
