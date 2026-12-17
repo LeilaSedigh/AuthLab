@@ -1,0 +1,15 @@
+{
+    "singleQuote": true,
+    "jsxSingleQuote": true,
+    "endOfLine": "auto",
+    "arrowParens": "always",
+    "bracketSameLine": false,
+    "singleAttributePerLine": false,
+    "htmlWhitespaceSensitivity": "css",
+    "proseWrap": "preserve",
+    "insertPragma": false,
+    "printWidth": 80,
+    "tabWidth": 4,
+    "useTabs": false,
+    "embeddedLanguageFormatting": "auto"
+}

@@ -152,7 +152,11 @@
             font-weight: 700;
 
             &:hover {
-                background: linear-gradient(135deg, #2de0ba, #16c9a5) !important;
+                background: linear-gradient(
+                    135deg,
+                    #2de0ba,
+                    #16c9a5
+                ) !important;
             }
         }
     }

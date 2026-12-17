@@ -3,7 +3,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     direction: ltr;
-    background-image: url("../../images/auth-background.webp");
+    background-image: url('../../images/auth-background.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -62,50 +62,46 @@
         padding-inline: 1.5rem;
     }
 
-.auth-layout__card {
-    position: relative;
-    isolation: isolate;
+    .auth-layout__card {
+        position: relative;
+        isolation: isolate;
 
-    width: 100%;
-    max-width: 27.5rem;
-    padding: 2rem;
+        width: 100%;
+        max-width: 27.5rem;
+        padding: 2rem;
 
-    border: 1px solid transparent;
-    border-radius: 1.5rem;
+        border: 1px solid transparent;
+        border-radius: 1.5rem;
 
-    background:
-        radial-gradient(
-            ellipse at top left,
-            rgb(22 201 165 / 12%),
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at bottom right,
-            rgb(22 201 165 / 10%),
-            transparent 45%
-        ),
-        linear-gradient(
-            145deg,
-            #101c18,
-            #081310
-        ) padding-box,
-        linear-gradient(
-            135deg,
-            #16c9a5 0%,
-            #263b35 35%,
-            #050b09 65%,
-            #16c9a5 100%
-        ) border-box;
+        background:
+            radial-gradient(
+                ellipse at top left,
+                rgb(22 201 165 / 12%),
+                transparent 45%
+            ),
+            radial-gradient(
+                ellipse at bottom right,
+                rgb(22 201 165 / 10%),
+                transparent 45%
+            ),
+            linear-gradient(145deg, #101c18, #081310) padding-box,
+            linear-gradient(
+                    135deg,
+                    #16c9a5 0%,
+                    #263b35 35%,
+                    #050b09 65%,
+                    #16c9a5 100%
+                )
+                border-box;
 
-    box-shadow:
-        0 1rem 3rem rgb(0 0 0 / 45%),
-        0 0 1.5rem rgb(22 201 165 / 10%),
-        inset 0 1px 0 rgb(255 255 255 / 4%);
-}
+        box-shadow:
+            0 1rem 3rem rgb(0 0 0 / 45%),
+            0 0 1.5rem rgb(22 201 165 / 10%),
+            inset 0 1px 0 rgb(255 255 255 / 4%);
+    }
 }
 
 @media (max-width: 768px) {
-
     .auth-layout {
         grid-template-columns: 1fr;
         min-height: 100dvh;

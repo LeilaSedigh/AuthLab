@@ -85,7 +85,7 @@
             margin: 0 0 0.5rem;
         }
 
-        >p {
+        > p {
             color: #929da5;
             font-size: 0.8rem;
             margin: 0 0 1.5rem;
@@ -135,7 +135,11 @@
             font-weight: 700;
 
             &:hover {
-                background: linear-gradient(135deg, #2de0ba, #16c9a5) !important;
+                background: linear-gradient(
+                    135deg,
+                    #2de0ba,
+                    #16c9a5
+                ) !important;
             }
         }
     }

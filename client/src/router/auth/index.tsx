@@ -1,9 +1,10 @@
-import { Navigate } from "react-router-dom";
-import AuthLayout from "../../pages/auth/layouts/AuthLayout";
-import React from "react";
+import { Navigate } from 'react-router-dom';
+import AuthLayout from '../../pages/auth/layouts/AuthLayout';
+import React from 'react';
 const Login = React.lazy(async () => await import('../../pages/auth/login'));
-const Register = React.lazy(async () => await import('../../pages/auth/register'));
-
+const Register = React.lazy(
+    async () => await import('../../pages/auth/register'),
+);
 
 const authRouter = [
     {
@@ -24,6 +25,7 @@ const authRouter = [
             },
             { path: '*', element: <Navigate to='/login' replace={true} /> },
         ],
-    }]
+    },
+];
 
 export default authRouter;

@@ -1,6 +1,6 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { logout } from "../services/auth.service";
-import { useNavigate } from "react-router-dom";
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { logout } from '../services/auth.service';
+import { useNavigate } from 'react-router-dom';
 
 export const useLogout = () => {
     const navigate = useNavigate();
@@ -14,7 +14,7 @@ export const useLogout = () => {
 
             queryClient.setQueryData(['auth'], null);
 
-            navigate("/login", { replace: true });
+            navigate('/login', { replace: true });
         },
     });
 };

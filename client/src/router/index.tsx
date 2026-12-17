@@ -1,9 +1,8 @@
-
-import type React from "react";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { panelRouter } from "./panel";
-import authRouter from "./auth";
-import { useAuth } from "../hook/useAuth";
+import type React from 'react';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { panelRouter } from './panel';
+import authRouter from './auth';
+import { useAuth } from '../hook/useAuth';
 
 const Router: React.FC = () => {
     const { data, isLoading } = useAuth();
