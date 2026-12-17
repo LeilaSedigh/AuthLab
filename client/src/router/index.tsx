@@ -6,12 +6,19 @@ import authRouter from "./auth";
 import { useAuth } from "../hook/useAuth";
 
 const Router: React.FC = () => {
-    const isAuth = useAuth()
-    const router = isAuth
+    const { data, isLoading } = useAuth();
+
+    if (isLoading) {
+        return <div>Loading...</div>;
+    }
+
+    const isAuthenticated = !!data;
+
+    const router = isAuthenticated
         ? createBrowserRouter(panelRouter)
         : createBrowserRouter(authRouter);
 
-    return <RouterProvider router={router} />;
+    return <RouterProvider router={router} key={+isAuthenticated} />;
 };
 
 export default Router;

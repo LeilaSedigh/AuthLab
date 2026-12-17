@@ -9,7 +9,7 @@ export const panelRouter = [
         path: '/',
         element: <PanelLayout />,
         children: [
-            { index: true, element: <Navigate to='/dashdoard' replace={true} /> },
+            { index: true, element: <Navigate to='/dashboard' replace={true} /> },
             {
                 path: 'dashboard',
                 element: <Dashboard />,
@@ -21,6 +21,10 @@ export const panelRouter = [
             {
                 path: 'settings',
                 element: <Settings />,
+            },
+            {
+                path: 'login',
+                element: <Navigate to='/dashboard' replace />,
             },
         ]
     }]
