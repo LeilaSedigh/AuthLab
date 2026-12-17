@@ -22,7 +22,6 @@ const Register = () => {
                 className="register__form"
                 onFinish={(values) => {
                     const { confirmPassword, ...payload } = values;
-
                     mutate(payload, {
                         onSuccess: () => {
                             message.success('Registration successful!');
