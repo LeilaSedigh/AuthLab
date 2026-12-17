@@ -4,11 +4,10 @@ import type { FC } from "react";
 import { useLogout } from "../../../hook/useLogout";
 
 const PanelLayout: FC = () => {
-        const { mutate } = useLogout();
+    const { mutate } = useLogout();
     return (
         <div className="panel-layout">
 
-            {/* Sidebar */}
             <aside className="panel-sidebar">
 
                 <div className="panel-sidebar__brand">
@@ -62,7 +61,6 @@ const PanelLayout: FC = () => {
 
             </aside>
 
-            {/* Main Content */}
             <div className="panel-content">
 
                 <header className="panel-header">
@@ -85,7 +83,7 @@ const PanelLayout: FC = () => {
                         <button
                             type="button"
                             className="panel-header__logout"
-                             onClick={() => mutate()}
+                            onClick={() => mutate()}
                         >
                             Logout
                         </button>

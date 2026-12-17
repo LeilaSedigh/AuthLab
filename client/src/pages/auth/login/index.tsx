@@ -10,7 +10,6 @@ const Login = () => {
     return (
         <div className="login">
 
-            {/* Header */}
             <div className="login__header">
                 <h2>Welcome Back</h2>
                 <p>
@@ -18,7 +17,6 @@ const Login = () => {
                 </p>
             </div>
 
-            {/* Form */}
             <Form
                 layout="vertical"
                 className="login__form"
@@ -54,7 +52,6 @@ const Login = () => {
                     />
                 </Form.Item>
 
-                {/* Remember & Forgot Password */}
                 <div className="login__options">
 
                     <Form.Item
@@ -71,7 +68,6 @@ const Login = () => {
 
                 </div>
 
-                {/* Submit */}
                 <Form.Item>
                     <Button
                         type="primary"
@@ -84,7 +80,6 @@ const Login = () => {
 
             </Form>
 
-            {/* Footer */}
             <div className="login__footer">
                 <span>Don't have an account?</span>
                 <Link to="/register"> Create account</Link>

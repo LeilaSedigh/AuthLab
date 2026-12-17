@@ -19,7 +19,6 @@ const Settings = () => {
     return (
         <div className="settings">
 
-            {/* Header */}
             <div className="settings__header">
                 <span>CONFIGURATION</span>
                 <h1>Settings</h1>
@@ -28,7 +27,6 @@ const Settings = () => {
                 </p>
             </div>
 
-            {/* Account Settings */}
             <section className="settings__card">
 
                 <div className="settings__section-header">
@@ -62,7 +60,6 @@ const Settings = () => {
 
             </section>
 
-            {/* Security */}
             <section className="settings__card">
 
                 <div className="settings__section-header">
@@ -144,7 +141,6 @@ const Settings = () => {
 
             </section>
 
-            {/* Preferences */}
             <section className="settings__card">
 
                 <div className="settings__section-header">
